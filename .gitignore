@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+# local test copies and backups
+/test-conf/
+/bk/
+*.bak

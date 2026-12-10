@@ -1,0 +1,6 @@
+# Lint for real errors only; the embedded single-file style (long lines with HTML/JS) is intentional.
+target-version = "py38"
+line-length = 200
+
+[lint]
+select = ["E9", "F63", "F7", "F82", "F401", "F811", "F841"]

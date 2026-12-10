@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or idea discussion
+    url: https://github.com/sami-fennich/asterisk-config-gui/discussions
+    about: Ask questions and share ideas with the community.
+  - name: Security vulnerability
+    url: https://github.com/sami-fennich/asterisk-config-gui/security/advisories/new
+    about: Please report security problems privately.

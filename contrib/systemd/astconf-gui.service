@@ -1,0 +1,31 @@
+# systemd unit for asterisk-config-gui
+# Install:
+#   sudo install -m 0755 astconf_gui.py /usr/local/bin/astconf_gui.py
+#   sudo cp astconf-gui.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now astconf-gui
+# The GUI then listens on 127.0.0.1:8099 (reach it through an SSH tunnel).
+
+[Unit]
+Description=Asterisk Config GUI (web interface for /etc/asterisk)
+Documentation=https://github.com/sami-fennich/asterisk-config-gui
+After=network.target asterisk.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/bin/astconf_gui.py --bind 127.0.0.1 --port 8099 --backup-dir /var/lib/astconf-gui/backups
+# To listen on a LAN address instead, set a password (or use an EnvironmentFile
+# readable by root only) and change --bind:
+#Environment=ASTGUI_PASSWORD=change-me
+#EnvironmentFile=/etc/astconf-gui.env
+Restart=on-failure
+RestartSec=5
+# Hardening that still allows editing /etc/asterisk and talking to Asterisk
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+StateDirectory=astconf-gui
+ReadWritePaths=/etc/asterisk -/var/run/asterisk -/run/asterisk
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Minimal, hand-written stand-in for Asterisk's core-en_US.xml, used by the tests only. -->
+<docs>
+  <configInfo name="res_pjsip" language="en_US">
+    <configFile name="pjsip.conf">
+      <configObject name="endpoint">
+        <configOption name="type"><synopsis>Must be of type 'endpoint'.</synopsis></configOption>
+        <configOption name="dtmf_mode" default="rfc4733">
+          <synopsis>DTMF mode</synopsis>
+          <description><enumlist><enum name="rfc4733"/><enum name="inband"/><enum name="info"/><enum name="auto"/></enumlist></description>
+        </configOption>
+        <configOption name="direct_media" default="yes"><synopsis>Determines whether media may flow directly between endpoints.</synopsis></configOption>
+        <configOption name="context" default="default"><synopsis>Dialplan context for inbound sessions</synopsis></configOption>
+        <configOption name="transport"><synopsis>Explicit transport configuration to use</synopsis></configOption>
+        <configOption name="aors"><synopsis>AoR(s) to be used with the endpoint</synopsis></configOption>
+        <configOption name="auth"><synopsis>Authentication object(s) for inbound requests</synopsis></configOption>
+        <configOption name="callerid"><synopsis>CallerID information for the endpoint</synopsis></configOption>
+        <configOption name="allow"><synopsis>Media Codec(s) to allow</synopsis></configOption>
+        <configOption name="disallow"><synopsis>Media Codec(s) to disallow</synopsis></configOption>
+      </configObject>
+      <configObject name="aor">
+        <configOption name="type"><synopsis>Must be of type 'aor'.</synopsis></configOption>
+        <configOption name="max_contacts" default="0"><synopsis>Maximum number of contacts</synopsis></configOption>
+        <configOption name="qualify_frequency" default="0"><synopsis>Interval at which to qualify an AoR</synopsis></configOption>
+        <configOption name="remove_existing" default="no"><synopsis>Remove the oldest contact when max_contacts is reached</synopsis></configOption>
+        <configOption name="contact"><synopsis>Permanent contacts assigned to AoR</synopsis></configOption>
+      </configObject>
+      <configObject name="auth">
+        <configOption name="type"><synopsis>Must be 'auth'</synopsis></configOption>
+        <configOption name="auth_type" default="userpass">
+          <synopsis>Authentication type</synopsis>
+          <description><enumlist><enum name="md5"/><enum name="userpass"/><enum name="google_oauth"/></enumlist></description>
+        </configOption>
+        <configOption name="username"><synopsis>Username to use for account</synopsis></configOption>
+        <configOption name="password"><synopsis>Plain text password used for authentication.</synopsis></configOption>
+      </configObject>
+    </configFile>
+  </configInfo>
+</docs>

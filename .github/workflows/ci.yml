@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Compile
+        run: python -m py_compile astconf_gui.py tools/fake_asterisk.py
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Smoke test (start, fetch, stop)
+        run: |
+          ASTGUI_ASTERISK=$PWD/tools/fake_asterisk.py python astconf_gui.py \
+            --confdir examples/demo-config --backup-dir /tmp/astgui-bk --port 8099 &
+          for i in 1 2 3 4 5 6 7 8 9 10; do curl -fs http://127.0.0.1:8099/ >/dev/null && break; sleep 1; done
+          curl -fs http://127.0.0.1:8099/ | grep -q "Asterisk"
+          curl -fs "http://127.0.0.1:8099/api/problems" | python -m json.tool >/dev/null
+          kill %1
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - run: ruff check .
